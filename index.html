@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Subscription Cost Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/bootstrap-template.css">
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <!-- Header -->
+        <div class="calculator-header">
+            <h1>API Subscription Cost Calculator</h1>
+            <p class="text-secondary">Find the perfect tier and calculate your annual costs</p>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="calculator-content">
+            <!-- Left Panel: Frequency Input -->
+            <div class="card input-panel">
+                <div class="card-header">
+                    <h3>Sync Frequency</h3>
+                </div>
+                <div class="card-body">
+                    <div class="frequency-input-group">
+                        <input 
+                            type="range" 
+                            id="frequencySlider" 
+                            class="frequency-slider"
+                            min="0" 
+                            max="6" 
+                            value="2"
+                            step="1"
+                        >
+                        <div class="frequency-labels">
+                            <span class="label-item">1m</span>
+                            <span class="label-item">5m</span>
+                            <span class="label-item">15m</span>
+                            <span class="label-item">30m</span>
+                            <span class="label-item">1h</span>
+                            <span class="label-item">4h</span>
+                            <span class="label-item">1d</span>
+                        </div>
+                    </div>
+                    <div class="frequency-display">
+                        <p class="frequency-text">Every <span id="frequencyLabel">15 min</span></p>
+                        <p class="frequency-calculation">
+                            <span id="dailyCallsPerDevice">96</span> calls/day
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Panel: Tier Selection -->
+            <div class="card tier-panel">
+                <div class="card-header">
+                    <h3>Select Tier</h3>
+                </div>
+                <div class="card-body">
+                    <div class="tiers-grid">
+                        <!-- Tier 1 -->
+                        <div class="tier-card selectable" data-tier="1">
+                            <div class="tier-header">
+                                <h4>Tier 1</h4>
+                                <div class="tier-badge" id="badge-1"></div>
+                            </div>
+                            <div class="tier-details">
+                                <p class="tier-calls">48<span>/day</span></p>
+                                <p class="tier-price">€49</p>
+                            </div>
+                            <p id="fit-1" class="fit-text"></p>
+                        </div>
+
+                        <!-- Tier 2 -->
+                        <div class="tier-card selectable" data-tier="2">
+                            <div class="tier-header">
+                                <h4>Tier 2</h4>
+                                <div class="tier-badge" id="badge-2"></div>
+                            </div>
+                            <div class="tier-details">
+                                <p class="tier-calls">500<span>/day</span></p>
+                                <p class="tier-price">€249</p>
+                            </div>
+                            <p id="fit-2" class="fit-text"></p>
+                        </div>
+
+                        <!-- Tier 3 -->
+                        <div class="tier-card selectable" data-tier="3">
+                            <div class="tier-header">
+                                <h4>Tier 3</h4>
+                                <div class="tier-badge" id="badge-3"></div>
+                            </div>
+                            <div class="tier-details">
+                                <p class="tier-calls">1500<span>/day</span></p>
+                                <p class="tier-price">€499</p>
+                            </div>
+                            <p id="fit-3" class="fit-text"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Cost Breakdown & Devices -->
+            <div class="card cost-panel">
+                <div class="card-header">
+                    <h3>Pricing</h3>
+                </div>
+                <div class="card-body">
+                    <div class="device-input-group">
+                        <label for="deviceCount">Devices</label>
+                        <input 
+                            type="number" 
+                            id="deviceCount" 
+                            class="form-control"
+                            min="1" 
+                            max="1000"
+                            value="1"
+                        >
+                    </div>
+
+                    <div class="cost-breakdown">
+                        <div class="breakdown-section">
+                            <p class="breakdown-title">Tier Cost</p>
+                            <div class="cost-item-detail">
+                                <span id="tierName">Tier 2</span>
+                                <span id="tierCost">€249</span>
+                            </div>
+                        </div>
+                        
+                        <div class="breakdown-section">
+                            <p class="breakdown-title">Device Cost</p>
+                            <div class="cost-item-detail">
+                                <span id="deviceBreakdown"><span id="deviceCountDisplay">1</span> × €30</span>
+                                <span id="deviceCost">€30</span>
+                            </div>
+                        </div>
+
+                        <div class="cost-divider"></div>
+                        
+                        <div class="breakdown-section">
+                            <div class="cost-item total">
+                                <span>Total/Year</span>
+                                <span id="totalCost">€279</span>
+                            </div>
+                            <p class="cost-per-device">€<span id="costPerDevice">279</span>/year</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/calculator.js"></script>
+</body>
+</html>
